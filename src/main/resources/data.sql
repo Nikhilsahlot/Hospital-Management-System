@@ -1,0 +1,62 @@
+-- -- =========================
+-- -- Patients
+-- -- =========================
+-- INSERT INTO patient (name, birth_date, email, gender)
+-- SELECT 'Aarav Sharma', '1990-05-10', 'aarav.sharma@example.com', 'MALE'
+--     WHERE NOT EXISTS (SELECT 1 FROM patient WHERE email='aarav.sharma@example.com');
+--
+-- INSERT INTO patient (name, birth_date, email, gender)
+-- SELECT 'Diya Patel', '1995-08-20', 'diya.patel@example.com', 'FEMALE'
+--     WHERE NOT EXISTS (SELECT 1 FROM patient WHERE email='diya.patel@example.com');
+--
+-- INSERT INTO patient (name, birth_date, email, gender)
+-- SELECT 'Dishant Verma', '1988-03-15', 'dishant.verma@example.com', 'MALE'
+--     WHERE NOT EXISTS (SELECT 1 FROM patient WHERE email='dishant.verma@example.com');
+--
+-- INSERT INTO patient (name, birth_date, email, gender)
+-- SELECT 'Neha Iyer', '1992-12-01', 'neha.iyer@example.com', 'FEMALE'
+--     WHERE NOT EXISTS (SELECT 1 FROM patient WHERE email='neha.iyer@example.com');
+--
+-- INSERT INTO patient (name, birth_date, email, gender)
+-- SELECT 'Kabir Singh', '1993-07-11', 'kabir.singh@example.com', 'MALE'
+--     WHERE NOT EXISTS (SELECT 1 FROM patient WHERE email='kabir.singh@example.com');
+--
+-- -- =========================
+-- -- Doctors
+-- -- =========================
+-- INSERT INTO doctor (name, specialization, email)
+-- SELECT 'Dr. Rajesh Kumar', 'Cardiology', 'rajesh.kumar@example.com'
+--     WHERE NOT EXISTS (SELECT 1 FROM doctor WHERE email='rajesh.kumar@example.com');
+--
+-- INSERT INTO doctor (name, specialization, email)
+-- SELECT 'Dr. Priya Sharma', 'Neurology', 'priya.sharma@example.com'
+--     WHERE NOT EXISTS (SELECT 1 FROM doctor WHERE email='priya.sharma@example.com');
+--
+-- -- =========================
+-- -- Appointments
+-- -- =========================
+-- -- Make sure IDs below match existing patients and doctors
+-- INSERT INTO appointment (appointment_time, reason, patient_id, doctor_id)
+-- SELECT '2025-09-05 10:00:00', 'Regular checkup', p.id, d.id
+-- FROM patient p, doctor d
+-- WHERE p.email='aarav.sharma@example.com' AND d.email='rajesh.kumar@example.com';
+--
+-- INSERT INTO appointment (appointment_time, reason, patient_id, doctor_id)
+-- SELECT '2025-09-06 11:30:00', 'Headache', p.id, d.id
+-- FROM patient p, doctor d
+-- WHERE p.email='diya.patel@example.com' AND d.email='priya.sharma@example.com';
+--
+-- INSERT INTO appointment (appointment_time, reason, patient_id, doctor_id)
+-- SELECT '2025-09-07 09:00:00', 'Follow-up', p.id, d.id
+-- FROM patient p, doctor d
+-- WHERE p.email='dishant.verma@example.com' AND d.email='rajesh.kumar@example.com';
+--
+-- INSERT INTO appointment (appointment_time, reason, patient_id, doctor_id)
+-- SELECT '2025-09-08 14:00:00', 'Consultation', p.id, d.id
+-- FROM patient p, doctor d
+-- WHERE p.email='neha.iyer@example.com' AND d.email='priya.sharma@example.com';
+--
+-- INSERT INTO appointment (appointment_time, reason, patient_id, doctor_id)
+-- SELECT '2025-09-09 16:00:00', 'Chest pain', p.id, d.id
+-- FROM patient p, doctor d
+-- WHERE p.email='kabir.singh@example.com' AND d.email='rajesh.kumar@example.com';
